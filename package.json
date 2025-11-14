@@ -1,0 +1,18 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "license": "MIT",
+  "dependencies": {
+    "@sap-cloud-sdk/openapi": "^4.1.1",
+    "@sap-cloud-sdk/openapi-generator": "^4.0.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.2"
+  },
+  "scripts": {
+    "gen": "./node_modules/.bin/openapi-generator --input api.json --outputDir ext/ --overwrite"
+  },
+  "engines": {
+    "node": "=20"
+  }
+}

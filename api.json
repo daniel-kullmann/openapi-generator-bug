@@ -1,0 +1,51 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "1.0.0",
+    "title": "Api",
+    "description": "API"
+  },
+  "components": {
+    "schemas": {
+      "Model1": {
+        "type": "object",
+        "required": ["values"],
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "uniqueItems": true,
+              "minItems": 0,
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/values": {
+      "get": {
+        "summary": "",
+        "operationId": "getValues",
+        "responses": {
+          "200": {
+            "description": "A list of all values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Model1"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
